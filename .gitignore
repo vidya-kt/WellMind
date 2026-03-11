@@ -1,0 +1,11 @@
+.well_mind/
+wellmind_clean/
+__pycache__/
+*.pyc
+*.pkl
+*.csv
+*.env
+*.log
+*.png
+models/*.pkl
+data/

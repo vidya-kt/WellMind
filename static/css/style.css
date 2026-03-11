@@ -1,0 +1,634 @@
+/* ✅ Global Font */
+body, html {
+    font-family: 'Manrope', sans-serif !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* ✅ WellMind Branding */
+.app-brand,
+.login-app-name {
+    font-family: 'Comfortaa', sans-serif !important;
+}
+
+/* ✅ Navbar Branding */
+.app-brand {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff !important;
+    text-shadow: 0px 2px 6px rgba(0,0,0,0.25);
+}
+
+/* ✅ Login/Register Title */
+.login-app-name {
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    color: #198754 !important;
+    text-shadow: 0px 2px 6px rgba(0,0,0,0.15);
+    margin: 10px 0 8px;
+}
+
+/* ✅ Navbar */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 12000 !important;
+}
+
+/* ✅ Hamburger Icon */
+.hamburger-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 12001 !important;
+    position: relative;
+    pointer-events: auto !important;
+}
+.hamburger-btn i {
+    font-size: 28px;
+    color: #fff;
+    transition: opacity 0.25s ease;
+}
+.hamburger-btn:hover i {
+    opacity: 0.85;
+}
+
+/* ✅ Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100%;
+    background-color: #198754;
+    transition: 0.35s ease;
+    padding-top: 70px;
+    z-index: 13000 !important;
+}
+.sidebar.active {
+    left: 0;
+}
+
+/* ✅ Final: Minimal hover — NO circle, NO border */
+#sidebar-back-btn {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    width: 42px;
+    height: 42px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    text-decoration: none !important;
+    padding: 0 !important;
+}
+
+#sidebar-back-btn i {
+    font-size: 26px;
+    color: #ffffff;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+/* ✅ Only arrow moves slightly */
+#sidebar-back-btn:hover i {
+    transform: translateX(-3px);
+    opacity: 0.9;
+}
+
+/* ✅ Prevent full-row hover effects from .sidebar a */
+.sidebar a#sidebar-back-btn:hover {
+    background: transparent !important;
+}
+
+/* ✅ Sidebar Menu Links */
+.sidebar a:not(#sidebar-back-btn) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* ✅ Sidebar Link Hover — Text Visible */
+.sidebar a:hover:not(#sidebar-back-btn) {
+    background: #146c43 !important;
+    color: #ffffff !important;
+}
+
+/* ✅ Overlay */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    z-index: 12500 !important;
+    pointer-events: auto !important;
+}
+.overlay.active { display: block; }
+
+/* ✅ Main Body Spacing */
+.content-area {
+    padding-top: 90px !important;
+    padding-bottom: 80px !important;
+}
+
+/* ✅ Buttons */
+.btn-primary, .btn-success {
+    background-color: #198754 !important;
+    border: none !important;
+    border-radius: 30px;
+    font-weight: 600;
+    padding: 10px !important;
+    color: #ffffff !important;
+}
+.btn-primary:hover, .btn-success:hover {
+    background-color: #146c43 !important;
+}
+
+/* ✅ Forms/card container (consolidated styles) */
+.form-card,
+.forgot-page .forgot-content,
+.reset-page .reset-content {
+    width: 100%;
+    max-width: 390px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px 28px;
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.12);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: auto;
+    animation: fadeInUp 0.45s ease;
+}
+
+/* Consistent heading and text margins */
+.form-card h1,
+.form-card h3,
+.form-card h6,
+.forgot-content h1,
+.forgot-content h3,
+.forgot-content h6,
+.reset-content h1,
+.reset-content h3,
+.reset-content h6,
+.form-card p,
+.forgot-content p,
+.reset-content p {
+    margin: 6px 0 !important;
+}
+
+/* Tight input spacing */
+.form-card .mb-3,
+.forgot-content .mb-3 {
+    margin-bottom: 12px !important;
+}
+
+/* Input design and transitions */
+.form-card .form-control,
+.forgot-content .form-control,
+.reset-content .form-control {
+    background-color: #fff !important;
+    border: 2px solid #5FAE78 !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    font-size: 0.95rem;
+    color: #1A1A1A !important;
+    transition: all 0.25s ease-in-out;
+}
+.form-card .form-control:focus,
+.forgot-content .form-control:focus,
+.reset-content .form-control:focus {
+    border-color: #198754 !important;
+    box-shadow: 0 0 8px rgba(25,135,84,0.4) !important;
+}
+
+/* Button consistency */
+.form-card .btn,
+.forgot-content .btn,
+.reset-content .btn {
+    background-color: #198754 !important;
+    border: none !important;
+    border-radius: 30px !important;
+    font-weight: 600 !important;
+    padding: 10px !important;
+    color: #fff !important;
+    font-size: 1rem !important;
+    transition: all 0.25s ease-in-out;
+    margin-top: 6px !important;
+}
+.form-card .btn:hover,
+.forgot-content .btn:hover,
+.reset-content .btn:hover {
+    background-color: #146c43 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(25,135,84,0.3);
+}
+
+@media (max-width: 768px) {
+    .form-card,
+    .forgot-page .forgot-content,
+    .reset-page .reset-content {
+        max-width: 90%;
+        padding: 22px 18px;
+        box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Entry animation */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ✅ Flash Messages (override/enhanced stacking and style) */
+.flash-container {
+    top: 80px !important;
+    left: 50%;
+    transform: translateX(-50%);
+    position: fixed !important;
+    z-index: 9999 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+}
+.flash-message {
+    min-width: 300px;
+    max-width: 90vw;
+    padding: 12px 20px;
+    font-weight: 500;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeInDown 0.5s ease forwards;
+    pointer-events: all;
+}
+.alert-success.flash-message { background-color: #d1e7dd !important; color: #0f5132 !important; }
+.alert-warning.flash-message { background-color: #fff3cd !important; color: #664d03 !important; }
+.alert-danger.flash-message { background-color: #f8d7da !important; color: #842029 !important; }
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOutUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+/* Navbar and Sidebar stacking order clarified */
+.sidebar { z-index: 13000 !important; }
+.navbar { z-index: 12000 !important; }
+.overlay { z-index: 12500 !important; pointer-events: auto !important; }
+.dass21-wrapper, .dass21-form-card { position: relative; z-index: 1; }
+
+/* ✅ Dashboard Sections */
+.dashboard-wrapper {
+    min-height: calc(100vh - 180px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #f9fdf9, #edf7f0);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Horizontal Flex Container */
+.dashboard-btn-group {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 25px;
+}
+@media (max-width: 768px) {
+    .dashboard-btn-group { flex-direction: column; gap: 20px; }
+    .dashboard-btn { width: 90%; }
+}
+/* Button Cards */
+.dashboard-btn {
+    position: relative;
+    background: #198754;
+    color: #ffffff !important;
+    font-size: 1.1rem;
+    text-decoration: none !important;
+    width: 260px;
+    height: 110px;
+    border-radius: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease-in-out;
+}
+.dashboard-btn:hover {
+    background: #146c43;
+    transform: translateY(-4px);
+    box-shadow: 0px 10px 25px rgba(25,135,84,0.35);
+}
+.dashboard-btn i {
+    font-size: 1.7rem;
+    opacity: 0.75;
+    transition: all 0.25s ease-in-out;
+}
+.dashboard-btn:hover i {
+    transform: translateX(4px);
+    opacity: 1;
+}
+
+/* ✅ Auth Section */
+.auth-wrapper,
+.forgot-wrapper {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9f9f9;
+    padding: 0 15px;
+}
+
+/* Panel and Spacing */
+.right-panel { height: 100vh; padding: 0; }
+.auth-page { height: auto; }
+@media (max-width: 768px) {
+    .right-panel { display: none !important; }
+    .auth-wrapper { padding-top: 30px; }
+}
+body.login-page .content-area,
+body.register-page .content-area {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+body.login-page .auth-wrapper,
+body.register-page .auth-wrapper {
+    min-height: calc(100vh - 70px);
+    padding-top: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Logo and Tagline */
+.login-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 25%;
+    object-fit: cover;
+    display: block;
+    margin: -10px auto 10px auto;
+}
+.forgot-page .login-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 20%;
+    margin: 0 auto 10px auto;
+}
+.tagline,
+.forgot-page .tagline {
+    font-size: 0.90rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #4A4A4A;
+}
+.forgot-page .tagline { font-size: 0.95rem; }
+
+/* Forgot Password Page */
+body.forgot-page, html.forgot-page {
+    height: 100%;
+    overflow: hidden;
+}
+.forgot-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    top: -100px;
+}
+.forgot-page .forgot-content {
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    padding: 20px 25px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+}
+.forgot-page .login-app-name {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #198754;
+    margin-bottom: 6px;
+}
+.forgot-page h3 { font-weight: 700; margin-bottom: 16px; }
+.forgot-page .form-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #212529;
+    margin-bottom: 4px !important;
+}
+.forgot-link,
+.reset-link {
+    font-size: 0.9rem;
+    color: #198754 !important;
+    font-weight: 500;
+    text-decoration: none;
+    line-height: 1.2;
+    margin-top: 2px !important;
+    margin-bottom: 0 !important;
+    transition: color 0.2s ease-in-out, text-decoration 0.2s ease-in-out;
+}
+.forgot-link:hover,
+.reset-link:hover {
+    color: #146c43 !important;
+    text-decoration: underline;
+}
+
+/* Login page specific forgot password alignment */
+body.login-page .forgot-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #198754 !important;
+    text-decoration: none;
+    line-height: 1.3;
+    margin-top: 2px !important;
+    margin-bottom: 10px !important;
+    transition: color 0.2s ease-in-out, text-decoration 0.2s ease-in-out;
+}
+body.login-page .forgot-link:hover { color: #146c43 !important; text-decoration: underline; }
+body.login-page .text-end { margin-top: -2px !important; }
+
+.forgot-page .forgot-content p {
+    margin-top: 6px !important;
+    margin-bottom: 0 !important;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+/* Auth button hover effect */
+.auth-page .btn-success {
+    transition: background 0.25s ease-in-out, transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+.auth-page .btn-success:hover {
+    background-color: #146c43 !important;
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 20px rgba(25, 135, 84, 0.35);
+}
+
+/* DASS-21 + Lifestyle Info */
+.dass21-wrapper {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+    background: linear-gradient(135deg, #f5fff8, #e7f8ee);
+    position: relative;
+    z-index: 1;
+}
+.dass21-form-card {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    padding: 30px 32px;
+    backdrop-filter: blur(8px);
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+.dass21-form-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(25, 135, 84, 0.25);
+}
+.dass21-tagline {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #555;
+    margin-bottom: 18px;
+}
+.question-block {
+    background: #f9fcfa;
+    border: 1px solid #dcefe3;
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: left;
+    margin-bottom: 14px;
+    transition: all 0.25s ease;
+}
+.question-block:hover {
+    background: #f0fdf4;
+    border-color: #198754;
+}
+.rating-group { display: flex; gap: 12px; margin-top: 6px; }
+.rating-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: #333;
+}
+.rating-option input { accent-color: #198754; }
+.result-card {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #dcefe3;
+    box-shadow: 0 4px 15px rgba(25, 135, 84, 0.15);
+}
+.final-label { padding: 8px; border-radius: 6px; margin-top: 8px; text-transform: capitalize; }
+.final-label.low { background-color: #c8f7c5; color: #146c43; }
+.final-label.moderate { background-color: #fff3cd; color: #856404; }
+.final-label.severe { background-color: #f8d7da; color: #842029; }
+@keyframes fadein {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadein { animation: fadein 0.6s ease-in-out; }
+@media (max-width: 768px) {
+    .dass21-form-card { padding: 22px 20px; }
+    .question-block { padding: 12px; }
+}
+
+/* Form Inputs (Sleep, Social, Age) */
+.dass21-form-card .form-control,
+.dass21-form-card .form-select {
+    border: 2px solid #5FAE78 !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+.dass21-form-card .form-control:focus,
+.dass21-form-card .form-select:focus {
+    border-color: #198754 !important;
+    box-shadow: 0 0 8px rgba(25,135,84,0.4) !important;
+}
+
+.side-img {
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 30px;
+    opacity: 0.9;
+    box-shadow: 0px 14px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* visually disabled button — still clickable if class removed */
+.disabled-btn {
+  pointer-events: none;
+  opacity: 0.65;
+  filter: grayscale(15%);
+}
+
+/* optional: show disabled cursor */
+.disabled-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.card-footer {
+    padding-top: 60px !important;
+}
+
+.question-block .bg-light {
+    position: relative;
+    z-index: 1;
+}
+
+.d-flex.gap-3.mt-3 {
+    position: relative;
+    z-index: 10;
+}
+

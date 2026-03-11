@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% block title %}Weekly Report - Full{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card shadow-lg">
+
+                <!-- Header -->
+                <div class="card-header bg-success text-white text-center">
+                    <h2><i class="bi bi-bar-chart-line me-2"></i> Weekly Wellness Report</h2>
+                    <p class="mb-0">Week: {{ report.week_start }} → {{ report.week_end }}</p>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Crisis Alert -->
+                    {% if report.is_crisis %}
+                    <div class="alert alert-danger border-danger p-3 mb-4 shadow-sm">
+                        <h5 class="text-danger fw-bold">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i> Important
+                        </h5>
+                        <p class="mb-0">{{ report.crisis_text }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Accordion -->
+                    <div class="accordion" id="weeklyReportAccordion">
+
+                        <!-- DASS SCORES -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#dassSection">
+                                    <i class="bi bi-graph-up me-2"></i> Latest DASS-21 Scores
+                                </button>
+                            </h2>
+
+                            <div id="dassSection" class="accordion-collapse collapse show">
+                                <div class="accordion-body">
+
+                                    <div class="row mb-4">
+
+                                        <div class="col-md-3">
+                                            <div class="card bg-light">
+                                                <div class="card-body text-center">
+                                                    <h5>Depression</h5>
+                                                    <h3 class="text-primary">{{ report.dass_scores.depression }}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="card bg-light">
+                                                <div class="card-body text-center">
+                                                    <h5>Anxiety</h5>
+                                                    <h3 class="text-warning">{{ report.dass_scores.anxiety }}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="card bg-light">
+                                                <div class="card-body text-center">
+                                                    <h5>Stress</h5>
+                                                    <h3 class="text-danger">{{ report.dass_scores.stress }}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="card bg-light">
+                                                <div class="card-body text-center">
+                                                    <h5>Severity</h5>
+                                                    <span class="badge fs-6 bg-{{ 'success' if report.dass_scores.severity=='Normal' else 'warning' }}">
+                                                        {{ report.dass_scores.severity }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                         <div class="accordion-item">
+    <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#progressSection">
+            <i class="bi bi-calendar-week me-2"></i> Weekly Wellness Overview
+        </button>
+    </h2>
+
+    <div id="progressSection" class="accordion-collapse collapse">
+        <div class="accordion-body">
+
+            <!-- Assessment Trend -->
+            <h5>
+                Assessment Trend:
+                <span class="badge
+                    {% if report.weekly_progress.assessment_trend.status == 'Improving' %}bg-success
+                    {% elif report.weekly_progress.assessment_trend.status == 'Worsening' %}bg-danger
+                    {% elif report.weekly_progress.assessment_trend.status == 'Mixed Changes' %}bg-warning
+                    {% else %}bg-info{% endif %}">
+                    {{ report.weekly_progress.assessment_trend.status }}
+                </span>
+            </h5>
+
+            <p class="text-muted mb-3">
+                {{ report.weekly_progress.assessment_trend.reason }}
+            </p>
+
+            <!-- Emotional Signals -->
+            <h5>
+                Recent Emotional Signals:
+                <span class="badge
+                    {% if report.weekly_progress.emotional_signals.status == 'High Distress' %}bg-danger
+                    {% elif report.weekly_progress.emotional_signals.status == 'Emotional Strain' %}bg-warning
+                    {% else %}bg-success{% endif %}">
+                    {{ report.weekly_progress.emotional_signals.status }}
+                </span>
+            </h5>
+
+            <p class="text-muted">
+                {{ report.weekly_progress.emotional_signals.note }}
+            </p>
+
+        </div>
+    </div>
+</div>
+
+
+                        <!-- LIFESTYLE -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#lifestyleSection">
+                                    <i class="bi bi-heart-pulse me-2"></i> Latest Lifestyle Summary
+                                </button>
+                            </h2>
+
+                            <div id="lifestyleSection" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+
+                                    <div class="row mb-4">
+
+                                        <div class="col-md-3">
+                                            <div class="card bg-light h-100">
+                                                <div class="card-body">
+                                                    <h6>Sleep Quality</h6>
+                                                    <p class="fw-bold">{{ report.lifestyle.sleep }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="card bg-light h-100">
+                                                <div class="card-body">
+                                                    <h6>Exercise</h6>
+                                                    <p class="fw-bold">{{ report.lifestyle.exercise }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="card bg-light h-100">
+                                                <div class="card-body">
+                                                    <h6>Screen Time</h6>
+                                                    <p class="fw-bold">{{ report.lifestyle.screen_time }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="card bg-light h-100">
+                                                <div class="card-body">
+                                                    <h6>Social</h6>
+                                                    <p class="fw-bold">{{ report.lifestyle.social }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ML PREDICTION -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#predictionSection">
+                                    <i class="bi bi-robot me-2"></i>Latest ML Prediction
+                                </button>
+                            </h2>
+
+                            <div id="predictionSection" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            <h5>Predicted Condition</h5>
+                                            <h4 class="text-info">{{ report.prediction.condition }}</h4>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <h5>Confidence</h5>
+
+                                            <div class="progress" style="height: 25px;">
+                                                <div class="progress-bar bg-info"
+                                                    role="progressbar"
+                                                    style="width: {{ report.prediction.confidence.replace('%','') | float }}%;">
+                                                    {{ report.prediction.confidence }}
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CHAT SUMMARY -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#chatSection">
+                                    <i class="bi bi-chat-dots me-2"></i> Chat Summary
+                                </button>
+                            </h2>
+
+                            <div id="chatSection" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+
+                                    <h6>AI Analysis: {{ report.chat.themes }}</h6>
+                                    <p>{{ report.chat.summary }}</p>
+
+                                    <small class="text-muted">
+                                        📅 {{ report.chat.active_days }} active days |
+                                        💬 {{ report.chat.total_messages }} messages
+                                    </small>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI INSIGHT -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#insightSection">
+                                    <i class="bi bi-lightbulb me-2"></i> AI Weekly Insight
+                                </button>
+                            </h2>
+
+                            <div id="insightSection" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+                                    <p>{{ report.ai_insight }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- accordion end -->
+
+                </div>
+
+                <div class="card-footer text-center">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-success px-4 py-2 fw-semibold">
+                        <i class="bi bi-house"></i> Back to Dashboard
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

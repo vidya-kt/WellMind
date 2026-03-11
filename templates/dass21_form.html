@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}DASS-21 Assessment - WellMind{% endblock %}
+
+{% block content %}
+<div class="dass21-wrapper">
+  <div class="dass21-form-card animate-fadein">
+    <h4 class="fw-bold mb-2 text-success">DASS-21 Emotional Assessment</h4>
+    <p class="dass21-tagline text-muted">
+      Provide your general lifestyle details below.
+    </p>
+
+    <form id="dassForm" method="POST" action="{{ url_for('dass21') }}" novalidate>
+
+      <!-- ✅ Sleep Quality -->
+<div class="mb-3 text-start">
+  <label class="form-label">Sleep Quality (1 - 10)</label>
+    <!-- Meaning Helper -->
+    <a href="javascript:void(0)"
+       onclick="document.getElementById('sleepHelp').classList.toggle('d-none')"
+       class="text-success small">
+      What does this mean?
+    </a>
+
+    <div id="sleepHelp" class="mt-2 p-2 border rounded small bg-light d-none">
+      <strong>Sleep Quality Scale (1–10):</strong>
+      <ul style="margin: 6px 0; padding-left: 18px;">
+        <li><strong>1–3:</strong> Very poor sleep (restless, waking often)</li>
+        <li><strong>4–6:</strong> Average or inconsistent sleep</li>
+        <li><strong>7–8:</strong> Healthy & refreshing sleep (normal range)</li>
+        <li><strong>9–10:</strong> Very good/restorative sleep</li>
+      </ul>
+    </div>
+  <input type="number" name="sleep" class="form-control"
+         min="1" max="10" step="0.1"
+         value="{{ form_data.sleep if form_data and form_data.sleep else '' }}" required>
+  <div class="invalid-feedback">Please enter a value between 1 and 10.</div>
+</div>
+      <!-- ✅ Social Engagement -->
+      <div class="mb-3 text-start">
+        <label class="form-label">Social Engagement</label>
+        <select name="social" class="form-select" required>
+          <option value="" disabled {% if not form_data or not form_data.social %}selected{% endif %}>Select level</option>
+          <option value="Low" {% if form_data and form_data.social =='Low' %}selected{% endif %}>Low</option>
+          <option value="Medium" {% if form_data and form_data.social =='Medium' %}selected{% endif %}>Medium</option>
+          <option value="High" {% if form_data and form_data.social =='High' %}selected{% endif %}>High</option>
+        </select>
+        <div class="invalid-feedback">Please select your social engagement level.</div>
+      </div>
+
+      <!-- ✅ Exercise Frequency -->
+      <div class="mb-3 text-start">
+        <label class="form-label">Exercise Frequency (per week)</label>
+        <select name="exercise" class="form-select" required>
+          <option value="" disabled {% if not form_data or not form_data.exercise %}selected{% endif %}>Select how often you exercise</option>
+          {% for i in range(0, 8) %}
+            {% if i == 0 %}
+              <option value="0" {% if form_data and form_data.exercise =='0' %}selected{% endif %}>No exercise</option>
+            {% else %}
+              <option value="{{ i }}" {% if form_data and form_data.exercise == i|string %}selected{% endif %}>{{ i }} day{% if i > 1 %}s{% endif %}/week</option>
+            {% endif %}
+          {% endfor %}
+        </select>
+        <div class="invalid-feedback">Please select your exercise frequency.</div>
+      </div>
+
+      <!-- ✅ Screen Time -->
+      <div class="mb-3 text-start">
+        <label class="form-label">Average Daily Screen Time (in hours)</label>
+        <input type="number" name="screen_time" class="form-control"
+               min="0" max="24" step="0.5"
+               value="{{ form_data.screen_time if form_data and form_data.screen_time else '' }}" required>
+        <div class="invalid-feedback">Please enter your average screen time between 0 and 24 hours.</div>
+      </div>
+
+      <!-- ✅ Age -->
+      <div class="mb-4 text-start">
+        <label class="form-label">Age</label>
+        <input type="number" name="age" class="form-control"
+               min="17" max="80"
+               value="{{ form_data.age if form_data and form_data.age else '' }}" required>
+        <div class="invalid-feedback">Please enter a valid age between 17 and 80.</div>
+      </div>
+
+      <hr>
+
+        <!-- ✅ DASS-21 Questions with Meaning Button -->
+
+        <p class="dass21-tagline text-muted">
+      Rate each statement based on how much it applied to you over the past week. Do not spend too much
+time on any statement.
+    </p>
+
+
+      <!-- Rating Scale Info -->
+      <div class="rating-info text-start mb-3">
+        <p><strong>0</strong> = Did not apply at all</p>
+        <p><strong>1</strong> = Applied some of the time</p>
+        <p><strong>2</strong> = Applied a good part of the time</p>
+        <p><strong>3</strong> = Applied most of the time</p>
+      </div>
+
+      {% for q in questions %}
+    {% set q_index = loop.index %}
+    {% set meaning = meanings[q_index] %}
+
+    <div class="question-block mb-4">
+
+    <!-- Question + Meaning on SAME line -->
+    <div class="d-flex justify-content-between align-items-center">
+        <label class="form-label mb-0">
+            <strong>{{ q_index }}.</strong> {{ q }}
+        </label>
+
+        <a href="javascript:void(0)"
+           onclick="document.getElementById('qMeaning{{ q_index }}').classList.toggle('d-none')"
+           class="text-success small ms-3 flex-shrink-0">
+            Meaning?
+        </a>
+    </div>
+
+    <!-- Meaning Box -->
+    <div id="qMeaning{{ q_index }}" class="mt-2 p-2 border rounded small bg-light d-none">
+        {{ meaning }}
+    </div>
+
+        <!-- Rating Options -->
+        <div class="rating-group d-flex gap-3 flex-wrap mt-3">
+            {% for val in range(4) %}
+                {% set is_checked = '' %}
+                {% if form_data and form_data.get('q' ~ q_index) == val|string %}
+                    {% set is_checked = 'checked' %}
+                {% endif %}
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="radio"
+                           id="q{{ q_index }}_option{{ val }}"
+                           name="q{{ q_index }}"
+                           value="{{ val }}"
+                           {{ is_checked }}
+                           required>
+                    <label class="form-check-label"
+                           for="q{{ q_index }}_option{{ val }}">{{ val }}</label>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="invalid-feedback">Please select one option for this question.</div>
+    </div>
+{% endfor %}
+      <button type="submit" class="btn btn-success w-100 mt-3 shadow-sm">Submit Assessment</button>
+    </form>
+  </div>
+</div>
+<div class="card-footer text-center">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-success px-4 py-2 fw-semibold">
+      <i class="bi bi-house"></i> Back to Dashboard
+    </a>
+</div>
+{% endblock %}

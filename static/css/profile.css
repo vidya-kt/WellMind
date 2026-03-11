@@ -1,0 +1,83 @@
+/* Professional Profile UI Styles */
+    .profile-container {
+        max-width: 750px;
+        margin: 90px auto 40px;  /* space below fixed navbar */
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .profile-header h2 {
+        font-weight: 700;
+        font-size: 28px;
+        color: #198754;
+    }
+
+    .profile-header p {
+        font-size: 15px;
+        color: #777;
+    }
+
+    .profile-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 25px 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        border: 1px solid #e8f3ed;
+    }
+
+    .profile-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        color: #1a1a1a;
+    }
+
+    .profile-title i {
+        font-size: 22px;
+        margin-right: 10px;
+        color: #198754;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 10px 14px;
+    }
+
+    .btn-save {
+        background: #198754;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 10px;
+        color: white;
+        font-weight: 600;
+        width: 100%;
+        transition: 0.2s;
+    }
+
+    .btn-save:hover {
+        background: #146c43;
+    }
+
+    .divider-line {
+        height: 1px;
+        background: #e2e2e2;
+        margin: 25px 0;
+    }
+
+    .readonly-box {
+        background: #f5f8f7;
+        border-radius: 10px;
+        padding: 10px 14px;
+        border: 1px solid #e1ede7;
+    }

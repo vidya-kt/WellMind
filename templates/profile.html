@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}?v=16">
+{% endblock %}
+
+
+{% block content %}
+<div class="profile-container">
+
+    <!-- Header -->
+    <div class="profile-header">
+        <h2><i class="bi bi-person-circle me-2"></i> My Profile</h2>
+        <p>Manage your personal information and account security</p>
+    </div>
+
+    <!-- Account Info -->
+    <div class="profile-card">
+        <div class="profile-title">
+            <i class="bi bi-person-lines-fill"></i> Account Information
+        </div>
+
+        <form action="/profile/update" method="POST">
+
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text"
+                       name="full_name"
+                       class="form-control"
+                       value="{{ user.name }}"
+                       required>
+            </div>
+
+            <!-- Preferred Name -->
+            <div class="mb-3">
+                <label class="form-label">Preferred Name</label>
+                <input type="text"
+                       name="preferred_name"
+                       class="form-control"
+                       value="{{ user.preferred_name if user.preferred_name else '' }}">
+                <small class="text-muted">How the chatbot should address you</small>
+            </div>
+
+            <!-- Email (Read Only) -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <div class="readonly-box">
+                    {{ user.email }}
+                </div>
+            </div>
+
+            <!-- Member Since -->
+            <div class="mb-3">
+                <label class="form-label">Member Since</label>
+                <div class="readonly-box">
+                    {{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'N/A' }}
+                </div>
+            </div>
+
+            <button class="btn-save">Save Changes</button>
+        </form>
+    </div>
+
+    <!-- Security Section -->
+    <div class="profile-card">
+        <div class="profile-title">
+            <i class="bi bi-shield-lock-fill"></i> Security Settings
+        </div>
+
+        <form action="/profile/password" method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Current Password</label>
+                <input type="password"
+                       name="current_password"
+                       class="form-control"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">New Password</label>
+                <input type="password"
+                       name="new_password"
+                       class="form-control"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password"
+                       name="confirm_password"
+                       class="form-control"
+                       required>
+            </div>
+
+            <button class="btn-save">Update Password</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

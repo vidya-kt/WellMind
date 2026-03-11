@@ -1,0 +1,264 @@
+/* 🌿 WellMind Chatbot – Light Green WhatsApp Bubble Theme */
+
+/* === Base Layout === */
+.chatbot-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 15px;
+  background: linear-gradient(135deg, #f5fff8, #e7f8ee);
+  font-family: "Manrope", sans-serif;
+}
+
+/* === Chatbot Card === */
+.chatbot-card {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.chatbot-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* === Title === */
+.chatbot-card h2 {
+  font-family: "Comfortaa", cursive;
+  font-weight: 600;
+  color: #009970;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+
+/* === Chat Window === */
+#chat-window {
+  height: 400px !important;
+  background-color: #f0f8f4 !important;
+  border: 1px solid #d6eee1 !important;
+  border-radius: 12px !important;
+  padding: 15px !important;
+  overflow-y: auto !important;
+  scroll-behavior: smooth !important;
+  position: relative;
+}
+
+/* Scrollbar */
+#chat-window::-webkit-scrollbar {
+  width: 6px;
+}
+#chat-window::-webkit-scrollbar-thumb {
+  background-color: #a4d8b7;
+  border-radius: 6px;
+}
+
+/* Placeholder */
+.start-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #8b8b8b;
+  font-style: italic;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* === Avatar === */
+.chat-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin: 0 8px;
+}
+
+.bot-avatar {
+  background: linear-gradient(135deg, #00b686 0%, #009970 100%);
+  color: #ffffff;
+}
+
+.user-avatar {
+  background: linear-gradient(135deg, #00c997 0%, #00a175 100%);
+  color: #ffffff;
+}
+
+/* === Message Container === */
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 10px !important;
+}
+
+/* BOT → LEFT (avatar + bubble) */
+.chat-message.bot {
+  justify-content: flex-start !important;
+  flex-direction: row !important;
+}
+
+/* USER → RIGHT (bubble then avatar, like WhatsApp) */
+.chat-message.user {
+  justify-content: flex-end !important;
+  flex-direction: row !important;
+}
+
+/* === Bubble Styling === */
+.chat-bubble {
+  width: fit-content !important;
+  max-width: 75% !important;
+  padding: 10px 15px !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  border-radius: 10px !important;
+  word-wrap: break-word !important;
+  position: relative;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1) !important;
+  animation: fadeIn 0.25s ease-in-out !important;
+}
+
+/* BOT bubble */
+.chat-message.bot .chat-bubble {
+  background: #ffffff !important;
+  color: #303030 !important;
+  border-radius: 0 10px 10px 10px !important;
+}
+
+/* USER bubble */
+.chat-message.user .chat-bubble {
+  background: #c8f9dc !important;
+  color: #1b1b1b !important;
+  border-radius: 10px 0 10px 10px !important;
+}
+
+/* Bubble tails */
+
+/* BOT → tail on left side */
+.chat-message.bot .chat-bubble::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 10px;
+  border-right: 7px solid #ffffff !important;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+/* USER → tail on right side, pointing to avatar */
+.chat-message.user .chat-bubble::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 10px;
+  border-left: 7px solid #c8f9dc !important;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+/* === Input Section === */
+#chat-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+#user-input {
+  flex: 1;
+  border-radius: 12px !important;
+  border: 1px solid #cde7db !important;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #2d2d2d;
+  font-size: 1rem;
+  padding: 10px 14px !important;
+  transition: border-color 0.2s ease;
+}
+
+#user-input:focus {
+  border-color: #00b686 !important;
+  box-shadow: 0 0 0 3px rgba(0, 182, 134, 0.15);
+  outline: none;
+}
+
+/* === Send Button === */
+#chat-form button {
+  background: linear-gradient(135deg, #00b686, #00a175);
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: 12px !important;
+  padding: 10px 18px !important;
+  transition: all 0.25s ease;
+}
+
+#chat-form button:hover {
+  background: linear-gradient(135deg, #009970, #007f5f);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 182, 134, 0.25);
+}
+
+/* Anim */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .chatbot-card { padding: 20px; }
+  #chat-window { height: 450px !important; }
+}
+
+/* Crisis Banner */
+.wm-crisis-banner {
+  background: #ffe5e5;
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border: 2px solid #e53935;
+  font-size: 0.9rem;
+  color: #3a1010;
+}
+
+.wm-crisis-title {
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.wm-crisis-table {
+  width: 100%;
+}
+
+.wm-row {
+  display: flex;
+  padding: 3px 0;
+}
+
+.wm-row.header {
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.wm-cell.region {
+  flex: 0 0 38%;
+  padding-right: 8px;
+}
+
+.wm-cell.number {
+  flex: 1;
+}
+
+.wm-emergency {
+  font-weight: 800;
+}

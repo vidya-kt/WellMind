@@ -1,0 +1,60 @@
+/* ===============================
+   Prediction Result Page Styles
+   =============================== */
+
+.result-card {
+  border: none;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #f0fff4, #e6f4ea);
+}
+
+.result-card h3 {
+  color: #2b7a78;
+}
+
+#predicted-label {
+  font-size: 1.4rem;
+  color: #009879;
+  transition: all 0.4s ease;
+}
+
+.shap-section {
+  border-radius: 1rem;
+}
+
+.shap-img {
+  max-height: 300px;
+  border: 2px solid #eee;
+}
+
+.shap-iframe {
+  width: 100%;
+  height: 360px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+.lifestyle-section {
+  border-radius: 1rem;
+}
+
+
+/* Subtle animations */
+.animate-fadein {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.shap-img {
+  opacity: 0;
+  animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

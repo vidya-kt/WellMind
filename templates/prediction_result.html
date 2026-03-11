@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+<!-- DEBUG-VERSION-123 -->
+{% block title %}Prediction & Explainability - WellMind{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/prediction_result.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4 animate-fadein">
+
+  <!-- ✅ Prediction Result Card -->
+  <div class="card result-card shadow-lg mb-4 text-center">
+    <div class="card-body">
+      <h3 class="fw-bold mb-3 text-success">
+        <i class="bi bi-activity me-2"></i>Your Predicted Mental Health Status
+      </h3>
+
+      <h4 id="predicted-label" class="fs-3 text-primary fw-semibold mt-2">
+        {{ predicted_label if predicted_label else "Analyzing your responses..." }}
+      </h4>
+
+      <p class="text-muted mt-2">
+        <strong><i class="bi bi-bullseye me-1"></i>Model Confidence:</strong>
+        {{ confidence if confidence else "N/A" }}%
+      </p>
+
+      <div class="mt-3">
+        <a href="{{ url_for('chatbot_ui') }}" class="btn btn-success mt-3">
+          <i class="bi bi-chat-dots me-1"></i>Talk to WellMind Assistant
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ SHAP + Personalized Explanation -->
+  <div class="card shadow-sm mb-4 shap-section">
+    <div class="card-body">
+
+      <h4 class="mb-4 text-center fw-bold text-success">
+        <i class="bi bi-lightbulb me-2"></i>Understand Your Prediction
+      </h4>
+
+      <div class="row align-items-center justify-content-center">
+
+        <!-- 🟢 SHAP Graph -->
+        <div class="col-md-6 mb-3 text-center">
+          <h5 class="text-secondary mb-3">
+            <i class="bi bi-graph-up-arrow me-1"></i>Top Factors Influencing Your Result
+          </h5>
+
+          {% if shap_image %}
+          <img src="{{ url_for('static', filename=shap_image) }}"
+               alt="SHAP Summary"
+               class="img-fluid rounded shadow-sm border shap-img"
+               style="max-height: 340px; border-radius: 12px;">
+          {% else %}
+            <p class="text-muted">No SHAP plot available.</p>
+          {% endif %}
+        </div>
+
+        <!-- 💬 Personalized Explanation -->
+        <div class="col-md-6 mb-3">
+          {% if user_explanation %}
+          <div class="p-4 bg-light rounded-4 shadow-sm h-100 d-flex flex-column justify-content-center">
+            <h5 class="fw-semibold text-primary mb-3">
+              <i class="bi bi-person-lines-fill me-1"></i>Personalized Insight
+            </h5>
+            <p class="text-muted mb-0 fs-6">{{ user_explanation }}</p>
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔍 Healthy Ranges & Guidance -->
+<div class="card shadow-sm mb-4 guidance-section">
+  <div class="card-body">
+
+    <h4 class="fw-bold text-success mb-3 text-center">
+      <i class="bi bi-heart-pulse me-2"></i>Healthy Ranges of Lifestyle Data
+    </h4>
+
+    <ul class="list-group text-start">
+
+      <!-- Sleep -->
+      <li class="list-group-item">
+        <strong><i class="bi bi-moon-stars me-1"></i>Sleep Quality:</strong>
+        <span class="fw-semibold text-info">{{ lifestyle.sleep }}</span><br>
+        <span class="text-muted">Healthy range: 6–8 hours (WHO)</span>
+      </li>
+
+      <!-- Exercise -->
+      <li class="list-group-item">
+        <strong><i class="bi bi-bicycle me-1"></i>Exercise Frequency:</strong>
+        <span class="fw-semibold text-info">
+          {% if lifestyle.exercise is not none %}
+            {{ lifestyle.exercise }} days/week
+          {% else %}
+            N/A
+          {% endif %}
+        </span><br>
+        <span class="text-muted">Recommended: 3–5 days/week</span>
+      </li>
+
+      <!-- Screen Time -->
+      <li class="list-group-item">
+        <strong><i class="bi bi-phone me-1"></i>Screen Time:</strong>
+        <span class="fw-semibold text-info">{{ lifestyle.screen_time }} hours/day</span><br>
+        <span class="text-muted">Ideal: Under 4 hours/day</span>
+      </li>
+
+      <!-- Social Engagement -->
+      <li class="list-group-item">
+        <strong><i class="bi bi-people-fill me-1"></i>Social Engagement:</strong>
+        <span class="fw-semibold text-info">{{ lifestyle.social }}</span><br>
+        <span class="text-muted">Healthy: Medium or High</span>
+      </li>
+
+      <!-- DASS Interpretation -->
+      <li class="list-group-item">
+        <strong><i class="bi bi-journal-text me-1"></i>DASS-21 Interpretation:</strong>
+        <ul style="font-size: 0.9rem; margin-top: 5px;">
+          <li><b>Normal:</b> No significant symptoms</li>
+          <li><b>Mild:</b> Light emotional distress</li>
+          <li><b>Moderate:</b> Needs monitoring</li>
+          <li><b>Severe:</b> Strong emotional symptoms</li>
+          <li><b>Extremely Severe:</b> Consider professional help</li>
+        </ul>
+      </li>
+
+    </ul>
+
+  </div>
+</div>
+
+  <!-- DASS-21 Summary Table -->
+  <div class="card shadow-sm mb-4 dass-summary-section">
+    <div class="card-body text-center">
+
+      <h5 class="fw-bold mb-3 text-success">
+        <i class="bi bi-bar-chart-line me-1"></i>DASS-21 Summary
+      </h5>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead class="table-success">
+            <tr>
+              <th>Category</th>
+              <th>Your Score</th>
+              <th>Severity</th>
+              <th>Normal Range</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td><strong>Depression</strong></td>
+              <td>{{ lifestyle.depression_score }}</td>
+              <td class="fw-semibold text-primary">{{ lifestyle.depression }}</td>
+              <td>0 – 9</td>
+            </tr>
+
+            <tr>
+              <td><strong>Anxiety</strong></td>
+              <td>{{ lifestyle.anxiety_score }}</td>
+              <td class="fw-semibold text-primary">{{ lifestyle.anxiety }}</td>
+              <td>0 – 7</td>
+            </tr>
+
+            <tr>
+              <td><strong>Stress</strong></td>
+              <td>{{ lifestyle.stress_score }}</td>
+              <td class="fw-semibold text-primary">{{ lifestyle.stress }}</td>
+              <td>0 – 14</td>
+            </tr>
+
+            <tr class="table-light">
+              <td><strong>Overall Severity</strong></td>
+              <td>—</td>
+              <td class="fw-bold text-danger">{{ lifestyle.overall }}</td>
+              <td>—</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div> <!-- END container -->
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/prediction_result.js') }}"></script>
+{% endblock %}

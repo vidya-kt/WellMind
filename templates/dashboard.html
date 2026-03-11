@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-wrapper">
+  <div class="dashboard-container text-center">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" class="login-logo">
+
+                <h1 class="login-app-name">WellMind</h1>
+                <h6 class="tagline">Join the Journey Towards Wellness 🌿</h6>
+    <h2 class="mb-4">Welcome, {{ name }} </h2>
+
+    <!-- ✅ All buttons are inside this group -->
+    <div class="dashboard-btn-group">
+      <a href="/dass21" class="dashboard-btn">
+        Take Assessment
+        <i class="bi bi-clipboard-check"></i>
+      </a>
+
+      <a href="{{ url_for('chatbot_ui') }}" class="dashboard-btn">
+        Talk to Chatbot
+        <i class="bi bi-robot"></i>
+      </a>
+
+      <a href="{{ url_for('generate_weekly_report') }}" class="dashboard-btn">
+    <i class="bi bi-bar-chart-line"></i> Generate Weekly Report
+</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

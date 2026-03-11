@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}WellMind Chatbot{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}?v=16">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block content %}
+<script>
+    const CURRENT_USER_ID = "{{ session.get('user_id') }}";
+</script>
+
+<div class="chatbot-container d-flex flex-column align-items-center py-5">
+  <div class="chatbot-card shadow-lg p-4 rounded-4 bg-white text-dark" style="width: 90%; max-width: 600px;">
+
+    <h2 class="text-center mb-4">💬 WellMind Chatbot</h2>
+
+    <div id="crisis-banner" class="wm-crisis-banner" style="display:none;">
+      <div class="wm-crisis-title">🚨 Need urgent help?</div>
+      <div class="wm-crisis-table">
+        <div class="wm-row header">
+          <div class="wm-cell region">Region</div>
+          <div class="wm-cell number">Helpline</div>
+        </div>
+        <div class="wm-row">
+          <div class="wm-cell region">National (24/7)</div>
+          <div class="wm-cell number">Tele MANAS: <strong>14416</strong></div>
+        </div>
+        <div class="wm-row">
+          <div class="wm-cell region"></div>
+          <div class="wm-cell number">Kiran: <strong>1800-599-0019</strong></div>
+        </div>
+        <div class="wm-row">
+          <div class="wm-cell region"></div>
+          <div class="wm-cell number">AASRA: <strong>9820466726</strong></div>
+        </div>
+        <div class="wm-row">
+          <div class="wm-cell region">Karnataka (24/7)</div>
+          <div class="wm-cell number">Manasadhara: <strong>080-46694600</strong></div>
+        </div>
+        <div class="wm-row">
+          <div class="wm-cell region"></div>
+          <div class="wm-cell number">NIMHANS: <strong>080-46110007</strong></div>
+        </div>
+        <div class="wm-row">
+          <div class="wm-cell region">Emergency</div>
+          <div class="wm-cell number wm-emergency"><strong>112</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="chat-window" class="border rounded p-3 mb-3 overflow-auto" style="height: 400px;">
+      <div class="start-text text-muted small text-center mt-3" style="display:none;">
+        Start your conversation...
+      </div>
+    </div>
+
+    <div class="input-section">
+      <form id="chat-form" class="d-flex align-items-center gap-2 flex-grow-1">
+        <input type="text"
+               id="user-input"
+               class="form-control rounded-pill flex-grow-1 px-4"
+               placeholder="Type your message... (tap mic to speak)"
+               autocomplete="off"
+               required>
+
+        <div class="d-flex gap-1">
+          <button class="btn btn-primary rounded-pill px-3 py-2" type="submit" title="Send">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+          <button id="mic-button" class="btn btn-outline-secondary rounded-pill px-3 py-2" type="button"
+                  title="Speak your message">
+            <i class="fas fa-microphone"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="voice-controls mt-2 d-flex justify-content-between">
+        <button id="tts-toggle" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1">
+          <i class="fas fa-volume-up me-1"></i>
+          Voice On
+        </button>
+
+        <button id="clear-chat-btn" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1">
+          <i class="fas fa-trash-alt me-1"></i>
+          Clear Chat
+        </button>
+      </div>
+    </div>
+  </div><br>
+  <div class="card-footer text-center">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-success px-4 py-2 fw-semibold">
+      <i class="bi bi-house"></i> Back to Dashboard
+    </a>
+  </div>
+</div>
+
+<!-- CLEAR CHAT CONFIRM MODAL -->
+<div class="modal fade" id="clearChatModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i> Confirm Clear Chat
+        </h5>
+      </div>
+
+      <div class="modal-body">
+        <p class="mb-1">Are you sure you want to clear your entire conversation history?</p>
+        <p class="text-danger fw-semibold">This action cannot be undone.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button id="confirmClearChatBtn" type="button" class="btn btn-danger">
+          Clear Chat
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}?v=16"></script>
+{% endblock %}

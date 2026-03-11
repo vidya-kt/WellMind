@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Weekly Report - Chat Only{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg">
+
+                <!-- Header -->
+                <div class="card-header bg-success text-white text-center">
+                    <h2><i class="bi bi-chat-dots me-2"></i> Weekly Chat Report</h2>
+                    <p class="mb-0">Week: {{ report.week_start }} → {{ report.week_end }}</p>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Crisis Alert -->
+                    {% if report.is_crisis %}
+                    <div class="alert alert-danger border-danger p-3 mb-4 shadow-sm">
+                        <h5 class="text-danger fw-bold">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i> Important
+                        </h5>
+                        <p class="mb-0" style="font-size: 1 rem; line-height: 1.7;">
+                            {{ report.crisis_text }}
+                        </p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Chat Summary -->
+                    <h4 class="mb-3"><i class="bi bi-chat-dots"></i> Chat Summary</h4>
+
+                    <div class="card bg-light p-4 mb-4">
+                        <div class="row">
+
+                            <div class="col-md-8">
+                                <h6><i class="bi bi-bullseye me-1"></i> Themes Discussed</h6>
+                                <span class="badge bg-success fs-6 mb-2">{{ report.chat.themes }}</span>
+
+                                <p class="mt-3" style="font-size: 1 rem; line-height: 1.6;">
+                                    {{ report.chat.summary }}
+                                </p>
+                            </div>
+
+                            <div class="col-md-4 text-center">
+                                <div class="card bg-success bg-opacity-10 border-success p-3">
+                                    <h3 class="text-success">{{ report.chat.total_messages }}</h3>
+                                    <p class="mb-2" style="font-size: 1 rem;">Total Messages</p>
+                                    <h5>{{ report.chat.active_days }} Days</h5>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Reflection + Next Steps -->
+                    <div class="row">
+
+                        <!-- Reflection -->
+                        <div class="col-md-6">
+                            <div class="card bg-success bg-opacity-10 border-success p-4 h-100">
+                                <h5><i class="bi bi-star me-1"></i> AI Reflection</h5>
+                                <p style="font-size: 1 rem; line-height: 1.7;">
+                                    {{ report.ai_insight }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Next Steps -->
+                        <div class="col-md-6">
+                            <div class="card bg-success bg-opacity-10 border-success p-4 h-100">
+                                <h5><i class="bi bi-hand-thumbs-up me-1"></i> Next Steps</h5>
+
+                                {% if report.is_crisis %}
+                                <p style="font-size: 1 rem; line-height: 1.7;" class="text-danger fw-bold">
+                                    {{ report.crisis_text }}
+                                </p>
+                                {% else %}
+                                <p style="font-size: 1 rem; line-height: 1.7;">
+                                    {{ report.encouragement }}
+                                </p>
+                                <a href="{{ url_for('dass21') }}" class="btn btn-success mt-3">
+                                    Take DASS-21 Assessment
+                                </a>
+                                {% endif %}
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card-footer text-center">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-success px-4 py-2 fw-semibold">
+                        <i class="bi bi-house"></i> Back to Dashboard
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
